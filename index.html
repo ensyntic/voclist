@@ -155,7 +155,7 @@
                 let parts = cleanPath.split('/');
                 if (parts.length > 0) {
                     let lastPart = parts[parts.length - 1];
-                    parts[parts.length - 1] = lastPart.replace(/\.(txt|json|v|q)$/i, '');
+                    parts[parts.length - 1] = lastPart.replace(/\.(txt|json|v|q)$/i, '').replace(/\bU(\d+(?:\s*-\s*\d+)?)/gi, (m, g) => (g.indexOf('-') !== -1 ? 'Units ' : 'Unit ') + g).replace(/\bL(\d+(?:\s*-\s*\d+)?)/gi, (m, g) => (g.indexOf('-') !== -1 ? 'Lessons ' : 'Lesson ') + g);
                 }
                 
                 let label = parts.join(' | ');
